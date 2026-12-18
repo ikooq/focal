@@ -1,0 +1,30 @@
+name: RunDiff manual comparison
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed CI run ID in this repository
+        required: true
+        type: string
+permissions:
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - id: report
+        uses: ikooq/rundiff@0e4169d718b3779e381fe2e2e1328872ffa3eeda
+        with:
+          run-id: ${{ inputs.run_id }}
+          compare-with: previous
+          minimum-samples: '1'
+          on-unavailable: fail
+      - name: Verify the comparison
+        env:
+          RESULT: ${{ steps.report.outputs.result }}
+          DELTA: ${{ steps.report.outputs.change-ms }}
+        run: |
+          test "$RESULT" = compared
+          [[ "$DELTA" =~ ^-?[0-9]+$ ]]
+          echo "Elapsed change in ms: $DELTA"
