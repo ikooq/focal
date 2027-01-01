@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - id: report
-        uses: ikooq/rundiff@0e4169d718b3779e381fe2e2e1328872ffa3eeda
+        uses: ikooq/rundiff@21a1c0afa25ece7e3001d7f891ae337f485f339d
         with:
           run-id: ${{ inputs.run_id }}
           compare-with: previous
